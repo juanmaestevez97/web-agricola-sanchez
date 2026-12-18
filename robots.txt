@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.agricolasanchez.com.ar/sitemap.xml

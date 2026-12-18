@@ -382,3 +382,29 @@ p{ margin-bottom: 0.9rem; max-width: 62ch; }
 }
 .section--ink .img-fallback{ background: var(--ink-2); color: var(--gold); }
 .cert .img-fallback{ height:64px; min-height:0; width:64px; }
+
+.product-cta{ text-align:center; margin-top:2.2rem; }
+.quote-links{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:.8rem; font-family:var(--mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+.quote-links a{ color:var(--terracotta); border-bottom:1px solid currentColor; }
+
+.news{ display:grid; grid-template-columns: 1fr 1.1fr; gap:2.5rem; align-items:center; margin-top:2rem; }
+.news__text .btn{ margin-top:1.2rem; }
+.news__photos{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.news__photos img{ width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+@media (max-width:800px){ .news{ grid-template-columns:1fr; } }
+
+.quote-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:1rem; z-index:60; display:flex; align-items:center; gap:.9rem; background:var(--ink); color:var(--paper); padding:.65rem .8rem .65rem 1.2rem; border-radius:999px; box-shadow:0 8px 28px rgba(0,0,0,.28); max-width:calc(100% - 7.5rem); }
+.quote-bar[hidden]{ display:none; }
+.quote-bar__txt{ font-size:.92rem; }
+.quote-bar__btn{ padding:.55rem 1.1rem; white-space:nowrap; }
+.quote-bar__close{ background:none; border:0; color:var(--paper); font-size:1.4rem; line-height:1; cursor:pointer; opacity:.7; padding:0 .4rem; }
+.quote-modal{ position:fixed; inset:0; z-index:100; background:rgba(36,23,38,.6); display:flex; align-items:center; justify-content:center; padding:1rem; }
+.quote-modal[hidden]{ display:none; }
+.quote-modal__box{ position:relative; background:#fff; color:var(--ink); width:100%; max-width:420px; padding:2rem 1.6rem 1.6rem; border-radius:14px; display:flex; flex-direction:column; gap:.7rem; }
+.quote-modal__box h3{ font-family:var(--display); font-size:1.6rem; margin:0; }
+.quote-modal__box p{ margin:0 0 .4rem; }
+.quote-modal__x{ position:absolute; top:.6rem; right:.8rem; background:none; border:0; font-size:1.7rem; cursor:pointer; color:var(--ink); }
+.quote-opt{ display:flex; align-items:center; gap:.6rem; padding:.85rem 1rem; border:1px solid #ddd; border-radius:10px; font-weight:600; color:var(--ink); }
+.quote-opt:hover{ background:var(--sand); }
+@media (max-width:600px){ .quote-bar__txt{ display:none; } .quote-bar{ padding:.5rem .6rem; } }
+.lang-switch__btn{ text-decoration:none; display:inline-block; }

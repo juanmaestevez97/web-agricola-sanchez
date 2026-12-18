@@ -22,54 +22,96 @@ navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => navLinks.classList.remove('open'));
 });
 
-// Selector de idioma (ES por defecto, EN y PT via translations.js)
-function applyLanguage(lang) {
-  document.documentElement.lang = lang;
+// Idioma de la página (cada idioma tiene su propia URL: /, /en y /pt)
+const PAGE_LANG = document.documentElement.lang || 'es';
 
-  if (lang !== 'es') {
-    const dict = translations[lang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) el.textContent = dict[key];
+// Formulario: se envía directo a ventas@ con copia a juanmestevez@ (servicio FormSubmit)
+const form = document.getElementById('contactForm');
+const FORM_MSG = {
+  es: { ok: '¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.', err: 'No pudimos enviarla. Abrimos tu programa de correo…', sending: 'Enviando…' },
+  en: { ok: 'Thank you! We received your inquiry and will reply soon.', err: 'We could not send it. Opening your email app instead…', sending: 'Sending…' },
+  pt: { ok: 'Obrigado! Recebemos sua consulta e responderemos em breve.', err: 'Não foi possível enviar. Abrindo seu app de email…', sending: 'Enviando…' }
+};
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const M = FORM_MSG[PAGE_LANG] || FORM_MSG.es;
+  const note = document.getElementById('formNote');
+  const btn = form.querySelector('button[type="submit"]');
+  const data = {
+    name: form.nombre.value, email: form.email.value, company: form.empresa.value,
+    country: form.pais.value, message: form.mensaje.value,
+    _honey: form._honey.value, _cc: 'juanmestevez@agricolasanchez.com.ar',
+    _subject: 'Consulta desde la web — ' + form.nombre.value, _template: 'table', _replyto: form.email.value
+  };
+  btn.disabled = true; note.textContent = M.sending;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/ventas@agricolasanchez.com.ar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
     });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const key = el.getAttribute('data-i18n-html');
-      if (dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-  } else {
-    // Volvemos al español recargando el texto original guardado al cargar la página
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      if (el.dataset.esOriginal !== undefined) el.textContent = el.dataset.esOriginal;
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      if (el.dataset.esOriginalHtml !== undefined) el.innerHTML = el.dataset.esOriginalHtml;
-    });
-  }
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== 'true') throw new Error('send failed');
+    note.textContent = M.ok; form.reset();
+  } catch (err) {
+    note.textContent = M.err;
+    const cuerpo = encodeURIComponent(`Nombre: ${data.name}\nEmpresa: ${data.company}\nPaís: ${data.country}\nEmail: ${data.email}\n\nMensaje:\n${data.message}`);
+    window.location.href = `mailto:ventas@agricolasanchez.com.ar,juanmestevez@agricolasanchez.com.ar?subject=${encodeURIComponent(data._subject)}&body=${cuerpo}`;
+  } finally { btn.disabled = false; }
+});
 
-  document.querySelectorAll('.lang-switch__btn').forEach(b => {
-    b.classList.toggle('is-active', b.dataset.lang === lang);
+const btnFicha = document.getElementById('btnFicha');
+if (btnFicha) {
+  btnFicha.addEventListener('click', () => {
+    const lang = PAGE_LANG;
+    const txt = {
+      es: 'Hola, quisiera recibir la ficha técnica y el catálogo de sus productos. Empresa / país: ',
+      en: 'Hello, I would like to receive the technical data sheet and catalog of your products. Company / country: ',
+      pt: 'Olá, gostaria de receber a ficha técnica e o catálogo dos seus produtos. Empresa / país: '
+    };
+    if (!form.mensaje.value) form.mensaje.value = txt[lang] || txt.es;
   });
-  try { localStorage.setItem('site-lang', lang); } catch (e) {}
 }
 
-// Guardamos el español original antes de tocar nada
-document.querySelectorAll('[data-i18n]').forEach(el => { el.dataset.esOriginal = el.textContent; });
-document.querySelectorAll('[data-i18n-html]').forEach(el => { el.dataset.esOriginalHtml = el.innerHTML; });
+/* ---- Banner y ventana de cotización ---- */
+(function () {
+  const bar = document.getElementById('quoteBar');
+  const modal = document.getElementById('quoteModal');
+  if (!bar || !modal) return;
+  const T = {
+    es: { s: 'Propuesta comercial', b: 'Hola, quisiera recibir una propuesta comercial.\nEmpresa: \nPaís destino: \nVariedad: \nPresentación: \nVolumen: ' },
+    en: { s: 'Commercial proposal request', b: 'Hello, I would like to receive a commercial proposal.\nCompany: \nDestination country: \nVariety: \nPackaging: \nVolume: ' },
+    pt: { s: 'Pedido de proposta comercial', b: 'Olá, gostaria de receber uma proposta comercial.\nEmpresa: \nPaís de destino: \nVariedade: \nApresentação: \nVolume: ' }
+  };
 
-document.querySelectorAll('.lang-switch__btn').forEach(btn => {
-  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
-});
+  const TO = 'ventas@agricolasanchez.com.ar', CC = 'juanmestevez@agricolasanchez.com.ar';
+  const getLang = () => PAGE_LANG;
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('quote-bar-closed') === '1'; } catch (e) {}
 
-let savedLang = 'es';
-try { savedLang = localStorage.getItem('site-lang') || 'es'; } catch (e) {}
-applyLanguage(savedLang);
-const form = document.getElementById('contactForm');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const nombre = form.nombre.value;
-  const email = form.email.value;
-  const mensaje = form.mensaje.value;
-  const asunto = encodeURIComponent(`Consulta desde la web — ${nombre}`);
-  const cuerpo = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\nMensaje:\n${mensaje}`);
-  window.location.href = `mailto:ventas@agricolasanchez.com.ar,juanmestevez@agricolasanchez.com.ar?subject=${asunto}&body=${cuerpo}`;
-});
+  function setLinks() {
+    const t = T[getLang()] || T.es;
+    document.getElementById('qoWa').href = 'https://wa.me/5492645066431?text=' + encodeURIComponent(t.b);
+    document.getElementById('qoGmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) +
+      '&cc=' + encodeURIComponent(CC) + '&su=' + encodeURIComponent(t.s) + '&body=' + encodeURIComponent(t.b);
+    document.getElementById('qoMail').href = 'mailto:' + TO + ',' + CC + '?subject=' + encodeURIComponent(t.s) + '&body=' + encodeURIComponent(t.b);
+  }
+  const openModal = () => { setLinks(); modal.hidden = false; };
+  const closeModal = () => { modal.hidden = true; };
+
+  document.getElementById('quoteOpen').addEventListener('click', openModal);
+  document.getElementById('quoteModalClose').addEventListener('click', closeModal);
+  document.getElementById('qoForm').addEventListener('click', () => { closeModal(); const f = document.getElementById('contactForm'); if (f && !f.mensaje.value) f.mensaje.value = (T[getLang()] || T.es).b; });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.getElementById('quoteClose').addEventListener('click', () => {
+    bar.hidden = true; dismissed = true;
+    try { sessionStorage.setItem('quote-bar-closed', '1'); } catch (e) {}
+  });
+  const contacto = document.getElementById('contacto');
+  window.addEventListener('scroll', () => {
+    if (dismissed) return;
+    const pastHero = window.scrollY > window.innerHeight * 0.8;
+    const atContact = contacto && contacto.getBoundingClientRect().top < window.innerHeight * 0.6;
+    bar.hidden = !(pastHero && !atContact);
+  }, { passive: true });
+  // los botones "Solicitar ficha"/"Pedí tu cotización" ya llevan al formulario
+})();

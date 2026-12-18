@@ -7,7 +7,14 @@
 <meta name="description" content="Empresa familiar sanjuanina con más de 50 años de trayectoria en producción y exportación de pasas de uva sin semillas. Calidad, inocuidad y sol del valle de Tulum.">
 <meta property="og:title" content="Agrícola Comercial Sánchez Sánchez">
 <meta property="og:description" content="Producción y exportación de pasas de uva sin semillas. Santa Lucía, San Juan, Argentina.">
-<meta property="og:image" content="sello-circular.jpg">
+<meta property="og:image" content="https://www.agricolasanchez.com.ar/sello-circular.jpg">
+<meta property="og:url" content="https://www.agricolasanchez.com.ar/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.agricolasanchez.com.ar/">
+<link rel="alternate" hreflang="es" href="https://www.agricolasanchez.com.ar/">
+<link rel="alternate" hreflang="en" href="https://www.agricolasanchez.com.ar/en">
+<link rel="alternate" hreflang="pt" href="https://www.agricolasanchez.com.ar/pt">
+<link rel="alternate" hreflang="x-default" href="https://www.agricolasanchez.com.ar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450;1,9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,9 +63,9 @@
       <span></span><span></span><span></span>
     </button>
     <div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma">
-      <button type="button" class="lang-switch__btn is-active" data-lang="es">ES</button>
-      <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
-      <button type="button" class="lang-switch__btn" data-lang="pt">PT</button>
+      <a class="lang-switch__btn is-active" data-lang="es" href="/" hreflang="es">ES</a>
+      <a class="lang-switch__btn" data-lang="en" href="/en" hreflang="en">EN</a>
+      <a class="lang-switch__btn" data-lang="pt" href="/pt" hreflang="pt">PT</a>
     </div>
   </div>
 </header>
@@ -92,7 +99,7 @@
       <div class="stat-list">
         <div class="stat"><span class="stat__num">+50</span><span class="stat__label" data-i18n="stat_anos">años de trayectoria</span></div>
         <div class="stat"><span class="stat__num">5</span><span class="stat__label" data-i18n="stat_variedades">variedades de vid propias</span></div>
-        <div class="stat"><span class="stat__num">+11</span><span class="stat__label" data-i18n="stat_paises">países de destino</span></div>
+        <div class="stat"><span class="stat__num">+14</span><span class="stat__label" data-i18n="stat_paises">países de destino</span></div>
         <div class="stat"><span class="stat__num">3</span><span class="stat__label" data-i18n="stat_fincas">fincas productoras</span></div>
       </div>
     </div>
@@ -100,8 +107,9 @@
     <div class="variety-row">
       <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name">Thompson</span></div>
       <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name">Flame</span></div>
-      <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name">Superior Jumbo</span></div>
+      <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name">Fiesta</span></div>
       <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name">Arizul</span></div>
+      <div class="variety"><span class="variety__label" data-i18n="variedad_label">Variedad</span><span class="variety__name" data-i18n="variedad_semilla">Con semilla</span></div>
     </div>
 
     <div class="grid-3 mvv">
@@ -140,7 +148,7 @@
     <ol class="process">
       <li class="process__step">
         <span class="process__num">01</span>
-        <div><h3 data-i18n="paso1_h">Cosecha</h3><p data-i18n="paso1_p">Vendimia de las variedades Thompson, Flame y Superior Jumbo en el momento óptimo de madurez.</p></div>
+        <div><h3 data-i18n="paso1_h">Cosecha</h3><p data-i18n="paso1_p">Vendimia de las variedades Thompson, Flame, Fiesta, Arizul y con semilla en el momento óptimo de madurez.</p></div>
       </li>
       <li class="process__step">
         <span class="process__num">02</span>
@@ -211,9 +219,17 @@
       </article>
       <article class="product-card product-card--soon">
         <div class="product-card__img product-card__img--soon">＋</div>
-        <h3 data-i18n="proximamente_h">Próximamente</h3>
-        <p class="product-card__format" data-i18n="proximamente_p">Catálogo ampliado</p>
+        <h3 data-i18n="cotiz_h">Pedí tu cotización</h3>
+        <p class="product-card__format" data-i18n="cotiz_p">Formatos, volúmenes y condiciones a medida.</p>
+        <div class="quote-links">
+          <a href="#contacto" data-i18n="cotiz_form">Formulario</a>
+          <a href="https://wa.me/5492645066431?text=Hola%2C%20quisiera%20pedir%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:ventas@agricolasanchez.com.ar?subject=Pedido%20de%20cotizaci%C3%B3n" data-i18n="cotiz_mail">Email</a>
+        </div>
       </article>
+    </div>
+    <div class="product-cta">
+      <a class="btn btn--primary" href="#contacto" id="btnFicha" data-i18n="btn_ficha">Solicitar ficha técnica y catálogo</a>
     </div>
   </div>
 </section>
@@ -246,10 +262,29 @@
   </div>
 </section>
 
+<!-- ============ NOVEDADES ============ -->
+<section class="section section--sand" id="novedades">
+  <div class="section__inner">
+    <p class="eyebrow" data-i18n="eyebrow_news">06 · Novedades</p>
+    <h2 class="section__title" data-i18n="news_title">Presentes en SIAL Paris 2026.</h2>
+    <div class="news">
+      <div class="news__text">
+        <p class="body-lg" data-i18n="news_p1">Estuvimos en SIAL Paris 2026, una de las principales ferias de alimentación del mundo, presentando Calle Mayor, Pasamar y Frups ante compradores de distintos países.</p>
+        <p class="body-lg" data-i18n="news_p2">Fue una gran oportunidad para mostrar nuestras pasas de uva de San Juan y conocer de cerca lo que busca cada mercado.</p>
+        <a class="btn btn--primary" href="#contacto" data-i18n="news_cta">Coordinemos una reunión</a>
+      </div>
+      <div class="news__photos">
+        <img src="sial-paris-equipo.jpg" alt="Nuestro equipo en el stand de SIAL Paris 2026" loading="lazy">
+        <img src="sial-paris-stand.jpg" alt="Stand de Agrícola Sánchez Sánchez en SIAL Paris 2026" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACTO ============ -->
 <section class="section section--ink contact" id="contacto">
   <div class="section__inner">
-    <p class="eyebrow eyebrow--light" data-i18n="eyebrow_06">06 · Contacto</p>
+    <p class="eyebrow eyebrow--light" data-i18n="eyebrow_06">07 · Contacto</p>
     <h2 class="section__title section__title--light" data-i18n="contacto_title">Hablemos.</h2>
 
     <div class="grid-2 contact__grid">
@@ -271,14 +306,21 @@
         <label><span data-i18n="form_nombre">Nombre</span>
           <input type="text" name="nombre" required>
         </label>
+        <label><span data-i18n="form_empresa">Empresa</span>
+          <input type="text" name="empresa">
+        </label>
+        <label><span data-i18n="form_pais">País</span>
+          <input type="text" name="pais">
+        </label>
         <label><span data-i18n="form_email">Email</span>
           <input type="email" name="email" required>
         </label>
         <label><span data-i18n="form_mensaje">Mensaje</span>
           <textarea name="mensaje" rows="4" required></textarea>
         </label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
         <button type="submit" class="btn btn--primary" data-i18n="form_submit">Enviar consulta</button>
-        <p class="contact__form-note" data-i18n="form_note">Se abre tu programa de correo con el mensaje listo para enviar a ventas@agricolasanchez.com.ar y juanmestevez@agricolasanchez.com.ar</p>
+        <p class="contact__form-note" id="formNote" data-i18n="form_note">Te respondemos a la brevedad. También podés escribirnos por WhatsApp o email.</p>
       </form>
     </div>
 
@@ -303,7 +345,25 @@
   </div>
 </footer>
 
-<script src="translations.js"></script>
+<!-- ============ BANNER COTIZACIÓN ============ -->
+<div class="quote-bar" id="quoteBar" hidden>
+  <span class="quote-bar__txt" data-i18n="qb_txt">¿Querés una cotización? Obtené la tuya ahora.</span>
+  <button type="button" class="btn btn--primary quote-bar__btn" id="quoteOpen" data-i18n="qb_btn">Pedir cotización</button>
+  <button type="button" class="quote-bar__close" id="quoteClose" aria-label="Cerrar">×</button>
+</div>
+
+<div class="quote-modal" id="quoteModal" hidden>
+  <div class="quote-modal__box" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
+    <button type="button" class="quote-modal__x" id="quoteModalClose" aria-label="Cerrar">×</button>
+    <h3 id="qmTitle" data-i18n="qm_title">Obtené tu cotización</h3>
+    <p data-i18n="qm_p">Elegí cómo preferís escribirnos:</p>
+    <a class="quote-opt" id="qoWa" href="#" target="_blank" rel="noopener"><img src="whatsapp-icon.png" alt="" width="22" height="22"> WhatsApp</a>
+    <a class="quote-opt" id="qoGmail" href="#" target="_blank" rel="noopener">Gmail</a>
+    <a class="quote-opt" id="qoMail" href="#" data-i18n="qm_mail">Otro correo (abre tu app de mail)</a>
+    <a class="quote-opt" href="#contacto" id="qoForm" data-i18n="qm_form">Completar el formulario de la página</a>
+  </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

@@ -92,8 +92,14 @@ if (btnFicha) {
     document.getElementById('qoWa').href = 'https://wa.me/5492645066431?text=' + encodeURIComponent(t.b);
     document.getElementById('qoGmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) +
       '&cc=' + encodeURIComponent(CC) + '&su=' + encodeURIComponent(t.s) + '&body=' + encodeURIComponent(t.b);
+    const bw=document.getElementById('qbWa'), bm=document.getElementById('qbMail');
+    if (bw) bw.href = document.getElementById('qoWa').href;
+    if (bm) bm.href = 'mailto:' + TO + ',' + CC + '?subject=' + encodeURIComponent(t.s) + '&body=' + encodeURIComponent(t.b);
     document.getElementById('qoMail').href = 'mailto:' + TO + ',' + CC + '?subject=' + encodeURIComponent(t.s) + '&body=' + encodeURIComponent(t.b);
   }
+  setLinks();
+  const qbForm = document.getElementById('qbForm');
+  if (qbForm) qbForm.addEventListener('click', () => { const f = document.getElementById('contactForm'); if (f && !f.mensaje.value) f.mensaje.value = (T[getLang()] || T.es).b; });
   const openModal = () => { setLinks(); modal.hidden = false; };
   const closeModal = () => { modal.hidden = true; };
 
@@ -107,11 +113,13 @@ if (btnFicha) {
     try { sessionStorage.setItem('quote-bar-closed', '1'); } catch (e) {}
   });
   const contacto = document.getElementById('contacto');
-  window.addEventListener('scroll', () => {
-    if (dismissed) return;
-    const pastHero = window.scrollY > window.innerHeight * 0.8;
+  let ready = false;
+  const update = () => {
+    if (dismissed || !ready) return;
     const atContact = contacto && contacto.getBoundingClientRect().top < window.innerHeight * 0.6;
-    bar.hidden = !(pastHero && !atContact);
-  }, { passive: true });
+    bar.hidden = atContact;
+  };
+  setTimeout(() => { ready = true; update(); }, 3000);
+  window.addEventListener('scroll', () => { if (window.scrollY > 150) ready = true; update(); }, { passive: true });
   // los botones "Solicitar ficha"/"Pedí tu cotización" ya llevan al formulario
 })();
